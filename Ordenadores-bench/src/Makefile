@@ -1,8 +1,3 @@
-# =====================
-# Makefile mejorado
-# Proyecto: Ordenadores-bench
-# =====================
-
 # Compilador y flags
 CC      = gcc
 CFLAGS  = -Wall -O2

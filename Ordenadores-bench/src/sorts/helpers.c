@@ -37,7 +37,7 @@ bool instr_cmp_gt(int a, int b) {
 }
 
 
-// ---- CHEQUEO REAL DE ESTABILIDAD ----
+// ---- CHEQUEO DE ESTABILIDAD ----
 // Si VALUE(x) es igual, debe conservarse el orden de indices originales
 bool check_stability(int *original, int *sorted, int n) {
 

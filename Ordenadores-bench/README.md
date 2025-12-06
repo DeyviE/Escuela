@@ -3,9 +3,20 @@ Banco de pruebas en C para comparar el rendimiento y estabilidad de cuatro algor
 
 ---
 
-## 🎯 Objetivo
+## 🎯 **Objetivos**
 
-Diseñar, implementar y evaluar un banco de pruebas que compare cuatro algoritmos de ordenamiento en C, uno por cada clase de complejidad:
+-   Implementar un entorno experimental estandarizado para la evaluación
+    de algoritmos de ordenamiento.
+-   Obtener métricas de:
+    -   tiempo de ejecución,
+    -   número de comparaciones,
+    -   número de intercambios (swaps),
+    -   estabilidad del método.
+-   Analizar el desempeño de algoritmos pertenecientes a diferentes
+    clases de complejidad algorítmica.
+-   Registrar los resultados para facilitar su interpretación mediante
+    herramientas de análisis y graficación.
+
 
 | Complejidad | Algoritmo elegido |
 |------------|------------------|
@@ -14,13 +25,24 @@ Diseñar, implementar y evaluar un banco de pruebas que compare cuatro algoritmo
 | O(n)       | Radix Sort        |
 | Híbrido    | Introsort         |
 
-Cada ejecución mide rendimiento, número de comparaciones, movimientos y estabilidad, analizando los resultados con base en su complejidad teórica.
+## 🧪 **Parámetros experimentales**
 
-Conjuntos minimos de experimentacion fueron:
-•Tamaños: 100, 200, 300, 400, 500,1000, 2500, 5000, 7500
-• Distribuciones: uniform, ordenado, reverso, casi ordenado, duplicados.
-• Repeticiones: Se Realizaron al menos 3 por (algoritmo, tamaño, distribución).
----
+Los experimentos se realizaron bajo las siguientes configuraciones:
+
+-   **Tamaños de entrada:**\
+    100, 200, 300, 400, 500, 1000, 2500, 5000, 7500
+
+-   **Distribuciones evaluadas:**
+
+    -   Uniforme aleatoria\
+    -   Ordenada\
+    -   Inversamente ordenada\
+    -   Casi ordenada\
+    -   Con duplicados
+
+-   **Repeticiones:**\
+    Un mínimo de **tres iteraciones** por combinación (*algoritmo ×
+    tamaño × distribución*).
 
 ## 🏗️ Estructura del proyecto
 
