@@ -1,19 +1,17 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-/* Convierte un long a string estática segura */
+// Convierte un long a cadena (usado para escribir en CSV)
 const char* long_to_str(long v);
 
-/* Copia un arreglo */
+// Copia un arreglo dinámicamente
 int* copy_array(const int *src, int n);
 
-/* Imprime arreglo (opcional debug) */
+// Imprime un arreglo (solo para depuración)
 void print_array(const int *arr, int n);
 
-/* Convierte enum distribucion → texto */
+// Convierte el tipo de distribución a string (para CSV)
 const char* dist_to_string(int dist);
 
-/* Verificación REAL de estabilidad post-ordenamiento */
-int is_stable_after_sort(const int *original, const int *sorted, int n);
-
 #endif
+

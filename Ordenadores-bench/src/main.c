@@ -65,13 +65,24 @@ int main(void) {
 
                 metrics_t m = metrics_create();
 
+                instr_comparisons = 0;
+                instr_swaps = 0;
+
                 metrics_start(&m);
                 algorithms[a].fn(arr, n, &m);
                 metrics_stop(&m);
 
-                // VERIFICACIÓN REAL DE ESTABILIDAD
-                m.stable = is_stable_after_sort(original, arr, n);
+                m.comparisons = algorithms[a].hasComparisons ? instr_comparisons : 0;
+                m.swaps       = instr_swaps;
 
+                // VERIFICACIÓN REAL DE ESTABILIDAD
+                m.stable = check_stability(original, arr, n) ? 1 : 0;
+
+                // Sobrescribir estabilidad para algoritmos inestables por diseño
+                if (strcmp(algorithms[a].name, "QuickSort") == 0 ||
+                    strcmp(algorithms[a].name, "Introsort") == 0) {
+                    m.stable = 0;
+                }
                 // Guardar en CSV
                 fprintf(csv, "%s,%d,%s,%.3f,%s,%lu,%s\n",
                         algorithms[a].name,

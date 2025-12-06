@@ -1,50 +1,44 @@
 #include "quickSort.h"
 #include "../metrics.h"
+#include "helpers.h"   // para instr_cmp_* e instr_swap
 
-#define FACTOR 100000
-#define VALUE(x) ((x) / FACTOR)
 
-static inline void swap(int *a, int *b, Metrics *m) {
-    int tmp = *a;
-    *a = *b;
-    *b = tmp;
-    m->swaps++;
-}
-
-static int partition(int *arr, int low, int high, Metrics *m) {
+// ---------- PARTICIÓN INSTRUMENTADA ----------
+static int partition_instr(int *arr, int low, int high) {
     int pivot = arr[high];
-    int pivotValue = VALUE(pivot);
     int i = low - 1;
 
     for (int j = low; j < high; j++) {
-        m->comparisons++;
 
-        if (VALUE(arr[j]) < pivotValue) {
+        // Comparación instrumentada
+        if (instr_cmp_lt(arr[j], pivot)) {
             i++;
-            swap(&arr[i], &arr[j], m);
+            instr_swap(&arr[i], &arr[j]);
         }
     }
 
-    swap(&arr[i + 1], &arr[high], m);
+    instr_swap(&arr[i + 1], &arr[high]);
     return i + 1;
 }
 
-static void quickSortRec(int *arr, int low, int high, Metrics *m) {
+
+// ---------- RECURSIVO ----------
+static void quickSortRec(int *arr, int low, int high) {
     if (low < high) {
-        int p = partition(arr, low, high, m);
-        quickSortRec(arr, low, p - 1, m);
-        quickSortRec(arr, p + 1, high, m);
+        int p = partition_instr(arr, low, high);
+        quickSortRec(arr, low, p - 1);
+        quickSortRec(arr, p + 1, high);
     }
 }
 
-void quickSort(int *arr, int n, Metrics *m) {
-    metrics_reset(m);
-    metrics_start(m);
 
-    // QuickSort es NO estable
+// ---------- FUNCIÓN PRINCIPAL ----------
+void quickSort(int *arr, int n, Metrics *m) {
+
+    // QuickSort NO es estable
     m->stable = 0;
 
-    quickSortRec(arr, 0, n - 1, m);
-
-    metrics_stop(m);
+    // Esto NO reinicia las métricas (eso lo hace main)
+    if (n > 1)
+        quickSortRec(arr, 0, n - 1);
 }
